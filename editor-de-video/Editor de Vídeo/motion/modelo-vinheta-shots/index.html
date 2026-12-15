@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <!-- Modelo HIGRA Mining · vinheta de abertura 9:16 (shots / Reels / Shorts) -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,600;0,800;1,300&display=block" rel="stylesheet" />
+    <style>
+      /* Paleta HIGRA: só azul #134883, amarelo #F8AC2E e tons deles. Nada de preto puro, cinza neutro, verde, roxo ou vermelho. */
+      :root {
+        --y: #f8ac2e; --y2: #ffc766;
+        --b: #134883; --b2: #2b6cb8; --bl: #6fa3e6;
+        --d: #0b2a4d; --dd: #071c35; --g: #eef3f9;
+        --font-display: "Poppins", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--dd); }
+      #root {
+        position: relative; width: 100%; height: 100%; overflow: hidden;
+        font-family: var(--font-display); color: #fff;
+        background: radial-gradient(circle at 50% 42%, var(--b) 0%, var(--d) 48%, var(--dd) 100%);
+      }
+      .abs { position: absolute; }
+      svg.full { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      .m { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .04em .1em; margin: 0 -.04em -.1em; }
+      .wi { display: inline-block; }
+      .ac { color: var(--y); }
+      .it { font-style: italic; font-weight: 300; }
+      #drop { left: 510px; top: -80px; width: 60px; height: 80px; filter: drop-shadow(0 0 24px rgba(248,172,46,.55)); }
+      #wmk { left: 0; width: 1080px; top: 830px; text-align: center; font-weight: 800; font-size: 132px; letter-spacing: -3px; line-height: 1; white-space: nowrap; }
+      #wmk b { font-weight: 300; color: var(--y); letter-spacing: 8px; font-size: 64px; display: block; margin-top: 18px; }
+      #line { left: 390px; top: 1110px; width: 300px; height: 8px; border-radius: 8px; background: var(--y); transform-origin: 0 50%; }
+      #frase { left: 150px; width: 800px; top: 760px; font-size: 92px; font-weight: 800; line-height: 1.04; letter-spacing: -2.5px; }
+      #cap { left: 0; width: 1080px; top: 1300px; text-align: center; }
+      #cap span { position: absolute; left: 50%; top: 0; 
+        display: inline-block; padding: 18px 38px; border-radius: 999px; background: var(--y); color: var(--d);
+        font-weight: 800; font-size: 76px; letter-spacing: -1px; box-shadow: 0 18px 40px rgba(7,28,53,.45);
+      }
+      #grain { inset: 0; opacity: .06; mix-blend-mode: overlay; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="7" data-width="1080" data-height="1920">
+      <!-- linhas de fluxo laminar ao fundo -->
+      <svg id="flow" data-layout-allow-overflow class="full" viewBox="0 0 1080 1920" style="opacity:.28">
+        <defs>
+          <linearGradient id="fg" gradientUnits="userSpaceOnUse" x1="0" x2="1080">
+            <stop offset="0" stop-color="#6FA3E6" stop-opacity="0" />
+            <stop offset=".3" stop-color="#6FA3E6" />
+            <stop offset=".72" stop-color="#F8AC2E" />
+            <stop offset="1" stop-color="#F8AC2E" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <g id="flowg" fill="none" stroke="url(#fg)" stroke-width="3" stroke-linecap="round"></g>
+      </svg>
+
+      <!-- gota → ripples (match cut: a gota vira o sublinhado do logotipo) -->
+      <svg id="rip" class="full" viewBox="0 0 1080 1920">
+        <g fill="none" stroke="#6FA3E6" stroke-width="4">
+          <ellipse class="r" cx="540" cy="1000" rx="10" ry="3" />
+          <ellipse class="r" cx="540" cy="1000" rx="10" ry="3" />
+          <ellipse class="r" cx="540" cy="1000" rx="10" ry="3" />
+        </g>
+      </svg>
+      <svg id="drop" class="abs" viewBox="0 0 46 46"><path d="M23 4C17 14 11 21 11 29a12 12 0 0024 0c0-8-6-15-12-25z" fill="#F8AC2E" /></svg>
+
+      <div id="wmk" class="abs" data-layout-allow-overlap><span class="m"><span class="wi">HIGRA</span></span><b><span class="m"><span class="wi">MINING</span></span></b></div>
+      <div id="line" class="abs"></div>
+
+      <!-- frase principal: palavra por palavra (split text + mask reveal) -->
+      <div id="frase" class="abs" data-layout-allow-overlap>
+        <div><span class="m"><span class="wi">Bomba</span></span> <span class="m"><span class="wi ac">anfíbia</span></span></div>
+        <div><span class="m"><span class="wi it">que</span></span> <span class="m"><span class="wi">não</span></span> <span class="m"><span class="wi">para</span></span></div>
+        <div><span class="m"><span class="wi">a</span></span> <span class="m"><span class="wi ac">mina.</span></span></div>
+      </div>
+
+      <!-- legenda 1 palavra por vez (substitua pelas palavras do Whisper) -->
+      <div id="cap" class="abs"></div>
+
+      <svg id="grain" class="abs full" viewBox="0 0 1080 1920">
+        <filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" /></filter>
+        <rect width="1080" height="1920" filter="url(#n)" />
+      </svg>
+    </div>
+
+    <script>
+      // ---------- linhas de fluxo (deterministicas, sem Math.random) ----------
+      const g = document.getElementById("flowg");
+      const N = 9, paths = [];
+      for (let i = 0; i < N; i++) {
+        const y = 220 + (1480 * i) / (N - 1), a = 60 * (i % 2 ? 1 : -1) * (0.7 + 0.3 * Math.sin(i * 1.7));
+        const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        p.setAttribute("d", `M-200 ${y} C 150 ${y - a}, 400 ${y + a}, 540 ${y} S 900 ${y - a}, 1280 ${y + a * 0.4}`);
+        const seg = 140 + ((i * 53) % 200);
+        p.style.strokeDasharray = `${seg} ${Math.round(seg * 1.7)}`;
+        p._sp = 0.8 + ((i * 37) % 10) / 22;
+        g.appendChild(p); paths.push(p);
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const D = 7;
+      // fluxo continuo (unico movimento linear permitido)
+      paths.forEach((p) => tl.fromTo(p, { strokeDashoffset: 0 }, { strokeDashoffset: -320 * D * p._sp, duration: D, ease: "none" }, 0));
+
+      // 0.0–0.9 · gota cai com aceleração e gera ripples
+      tl.fromTo("#drop", { y: 0, scaleY: 1.15 }, { y: 1050, duration: 0.85, ease: "power2.in" }, 0.05);
+      tl.to("#drop", { scaleX: 1.6, scaleY: 0.4, autoAlpha: 0, duration: 0.15, ease: "power2.out", transformOrigin: "50% 100%" }, 0.9);
+      document.querySelectorAll("#rip .r").forEach((r, i) => {
+        tl.fromTo(r, { attr: { rx: 10, ry: 3 }, opacity: 0.9 }, { attr: { rx: 420 + i * 60, ry: 110 + i * 16 }, opacity: 0, duration: 1.3, ease: "power3.out" }, 0.92 + i * 0.14);
+      });
+
+      // 1.0–2.9 · logotipo sobe da máscara + sublinhado amarelo
+      tl.fromTo("#wmk .wi", { yPercent: 115 }, { yPercent: 0, duration: 0.8, stagger: 0.12, ease: "power4.out" }, 1.0);
+      tl.fromTo("#line", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power3.inOut" }, 1.35);
+      tl.to("#wmk .wi", { yPercent: -115, duration: 0.45, stagger: 0.06, ease: "power3.in" }, 2.6);
+      tl.to("#line", { scaleX: 0, transformOrigin: "100% 50%", duration: 0.45, ease: "power3.in" }, 2.65);
+
+      // 3.0–6.4 · frase palavra por palavra
+      gsap.set("#frase .wi", { yPercent: 115 });
+      tl.to("#frase .wi", { yPercent: 0, duration: 0.7, stagger: 0.12, ease: "power4.out" }, 3.05);
+      tl.to("#frase .wi", { yPercent: -115, duration: 0.45, stagger: 0.04, ease: "power3.in" }, 6.3);
+
+      // legenda 1 palavra por vez (exemplo de tempos; troque pelos do Whisper)
+      const words = [["Bomba", 3.05], ["anfíbia", 3.5], ["que", 3.95], ["não", 4.4], ["para", 4.85], ["a", 5.3], ["mina.", 5.75]];
+      const capBox = document.getElementById("cap");
+      words.forEach(([w, t], i) => {
+        const sp = document.createElement("span"); sp.textContent = w; capBox.appendChild(sp);
+        const end = i + 1 < words.length ? words[i + 1][1] : 6.3;
+        gsap.set(sp, { autoAlpha: 0, xPercent: -50, x: 0 });
+        tl.set(sp, { autoAlpha: 1 }, t);
+        tl.fromTo(sp, { scale: 0.86 }, { scale: 1, duration: 0.22, ease: "back.out(3)" }, t);
+        tl.set(sp, { autoAlpha: 0 }, end);
+      });
+      tl.set({}, {}, D);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

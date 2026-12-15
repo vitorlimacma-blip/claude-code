@@ -1,0 +1,1 @@
+Arquivos intermediários (cortes, .srt, .json do Whisper). Pode apagar depois que o vídeo for aprovado.
